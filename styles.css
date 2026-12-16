@@ -415,6 +415,7 @@ textarea {
   padding: 1.15rem 1rem;
   background: var(--white);
   border: 1px solid rgba(196, 139, 150, 0.08);
+  border-radius: 1.25rem;
 }
 
 .timeline__time {
