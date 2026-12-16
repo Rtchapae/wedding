@@ -310,6 +310,7 @@ textarea {
   padding: 0.85rem 0.35rem;
   background: var(--white);
   border: 1px solid rgba(196, 139, 150, 0.08);
+  border-radius: 1rem;
 }
 
 .countdown__value {
