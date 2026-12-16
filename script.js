@@ -129,13 +129,10 @@
     const photoIo = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            photoIo.unobserve(entry.target);
-          }
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
         });
       },
-      { threshold: 0.08, rootMargin: "12% 0px -4% 0px" }
+      { threshold: [0, 0.12, 0.28], rootMargin: "8% 0px -6% 0px" }
     );
 
     nodes.forEach((node) => {
