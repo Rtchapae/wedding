@@ -123,10 +123,25 @@
           }
         });
       },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
 
-    nodes.forEach((node) => io.observe(node));
+    const photoIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            photoIo.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "12% 0px -4% 0px" }
+    );
+
+    nodes.forEach((node) => {
+      if (node.classList.contains("photo-break")) photoIo.observe(node);
+      else io.observe(node);
+    });
   }
 
   // pointerdown — сразу в жесте пользователя, без ожидания click

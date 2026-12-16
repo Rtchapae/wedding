@@ -386,6 +386,17 @@ textarea {
   object-fit: cover;
   object-position: center 20%;
   filter: saturate(0.92) contrast(1.02);
+  transform: scale(1.06);
+  opacity: 0.35;
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.photo-break.reveal.is-visible img {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .timeline {
@@ -677,6 +688,12 @@ textarea {
   transform: none;
 }
 
+.photo-break.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 @keyframes cover-drift {
   from {
     transform: scale(1);
@@ -764,7 +781,9 @@ textarea {
     transition: none !important;
   }
 
-  .cover__photo {
+  .cover__photo,
+  .photo-break img {
     transform: none;
+    opacity: 1;
   }
 }
